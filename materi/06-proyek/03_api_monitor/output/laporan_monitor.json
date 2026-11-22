@@ -1,0 +1,85 @@
+{
+  "dibuat": "2026-11-01 19:05:09",
+  "ringkasan": {
+    "total": 6,
+    "sehat": 4,
+    "gagal": 2,
+    "lambat": 1,
+    "rata_rata_ms": 94.9,
+    "maks_ms": 355.3
+  },
+  "hasil": [
+    {
+      "nama": "sehat",
+      "url": "http://127.0.0.1:49528/sehat",
+      "kode_status": 200,
+      "sehat": true,
+      "cocok_status": true,
+      "cocok_isi": true,
+      "latensi_ms": 156.4,
+      "percobaan": 1,
+      "lambat": false,
+      "pesan": "OK"
+    },
+    {
+      "nama": "beranda",
+      "url": "http://127.0.0.1:49528/",
+      "kode_status": 200,
+      "sehat": true,
+      "cocok_status": true,
+      "cocok_isi": true,
+      "latensi_ms": 21.4,
+      "percobaan": 1,
+      "lambat": false,
+      "pesan": "OK"
+    },
+    {
+      "nama": "lambat",
+      "url": "http://127.0.0.1:49528/lambat",
+      "kode_status": 200,
+      "sehat": true,
+      "cocok_status": true,
+      "cocok_isi": true,
+      "latensi_ms": 355.3,
+      "percobaan": 1,
+      "lambat": true,
+      "pesan": "Lambat: 355.3 ms > 300.0 ms"
+    },
+    {
+      "nama": "flaky",
+      "url": "http://127.0.0.1:49528/flaky",
+      "kode_status": 200,
+      "sehat": true,
+      "cocok_status": true,
+      "cocok_isi": true,
+      "latensi_ms": 18.2,
+      "percobaan": 2,
+      "lambat": false,
+      "pesan": "OK"
+    },
+    {
+      "nama": "error",
+      "url": "http://127.0.0.1:49528/error",
+      "kode_status": 500,
+      "sehat": false,
+      "cocok_status": false,
+      "cocok_isi": true,
+      "latensi_ms": 4.9,
+      "percobaan": 3,
+      "lambat": false,
+      "pesan": "Status 500, diharapkan 200"
+    },
+    {
+      "nama": "hilang",
+      "url": "http://127.0.0.1:49528/tidak-ada",
+      "kode_status": 404,
+      "sehat": false,
+      "cocok_status": false,
+      "cocok_isi": true,
+      "latensi_ms": 13.0,
+      "percobaan": 3,
+      "lambat": false,
+      "pesan": "Status 404, diharapkan 200"
+    }
+  ]
+}

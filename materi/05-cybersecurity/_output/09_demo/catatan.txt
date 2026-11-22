@@ -1,0 +1,4 @@
+Catatan rapat tim keamanan
+Tanggal: 1 November 2026
+Agenda: review akses admin dan rotasi kredensial.
+Baris tambahan dari pihak tak dikenal.

@@ -1,0 +1,20 @@
+{
+  "budi": {
+    "algo": "pbkdf2_sha256",
+    "iterasi": 120000,
+    "salt": "739d7cfbc9b61454e6bd13a03d79e430",
+    "hash": "d8ca32ee49fa5c92a7e90a86e668eb9c25e5880b6b4f65fea9dcf62e5fd9a201"
+  },
+  "sari": {
+    "algo": "pbkdf2_sha256",
+    "iterasi": 120000,
+    "salt": "3a20225371b947d6af75c42348442dbb",
+    "hash": "b42269e9556cf46f86caf7b1c11421337f289ff68b0ec2acd32dcbc89bc27381"
+  },
+  "andi": {
+    "algo": "pbkdf2_sha256",
+    "iterasi": 120000,
+    "salt": "915a1d3b61195578ff21be197a428372",
+    "hash": "74a535a67273b6451d1b480c1ab7dd9b47d76c6c6cb1c1d8854aecf5c6c38aec"
+  }
+}

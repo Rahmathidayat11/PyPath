@@ -1,0 +1,11 @@
+# Library opsional untuk modul 04-data.
+# Semua file .py tetap berjalan tanpa library ini karena ada fallback standard library.
+# Install semua sekaligus:
+#     pip install -r requirements.txt
+
+numpy>=1.24          # 04_numpy_dasar.py        (fallback: list murni)
+pandas>=2.0          # 05_pandas_analisis.py    (fallback: csv + hitung manual)
+matplotlib>=3.7      # 06_visualisasi.py        (fallback: grafik ASCII)
+openpyxl>=3.1        # 10_excel_openpyxl.py     (fallback: CSV)
+beautifulsoup4>=4.12 # 08_web_scraping_bs4.py   (fallback: html.parser)
+requests>=2.31       # opsional, untuk pengambilan halaman via HTTP

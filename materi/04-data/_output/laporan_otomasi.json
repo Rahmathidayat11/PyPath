@@ -1,0 +1,92 @@
+{
+  "folder_asal": "kacau",
+  "jumlah_file": 16,
+  "kategori": {
+    "gambar": 4,
+    "dokumen": 4,
+    "arsip": 4,
+    "lainnya": 4
+  },
+  "pemetaan": [
+    {
+      "asal": "arsip_lama.rar",
+      "kategori": "arsip",
+      "tujuan": "arsip/arsip_001.rar"
+    },
+    {
+      "asal": "backup_2025.zip",
+      "kategori": "arsip",
+      "tujuan": "arsip/arsip_002.zip"
+    },
+    {
+      "asal": "catatan_rapat.pdf",
+      "kategori": "dokumen",
+      "tujuan": "dokumen/dokumen_001.pdf"
+    },
+    {
+      "asal": "daftar_hadir.txt",
+      "kategori": "dokumen",
+      "tujuan": "dokumen/dokumen_002.txt"
+    },
+    {
+      "asal": "data.bin",
+      "kategori": "lainnya",
+      "tujuan": "lainnya/lainnya_001.bin"
+    },
+    {
+      "asal": "data_lama.7z",
+      "kategori": "arsip",
+      "tujuan": "arsip/arsip_003.7z"
+    },
+    {
+      "asal": "diagram.gif",
+      "kategori": "gambar",
+      "tujuan": "gambar/gambar_001.gif"
+    },
+    {
+      "asal": "foto liburan.jpg",
+      "kategori": "gambar",
+      "tujuan": "gambar/gambar_002.jpg"
+    },
+    {
+      "asal": "konfigurasi.tmp",
+      "kategori": "lainnya",
+      "tujuan": "lainnya/lainnya_002.tmp"
+    },
+    {
+      "asal": "laporan akhir.docx",
+      "kategori": "dokumen",
+      "tujuan": "dokumen/dokumen_003.docx"
+    },
+    {
+      "asal": "log_aplikasi.log",
+      "kategori": "lainnya",
+      "tujuan": "lainnya/lainnya_003.log"
+    },
+    {
+      "asal": "logo perusahaan.jpeg",
+      "kategori": "gambar",
+      "tujuan": "gambar/gambar_003.jpeg"
+    },
+    {
+      "asal": "paket.tar.gz",
+      "kategori": "arsip",
+      "tujuan": "arsip/arsip_004.tar.gz"
+    },
+    {
+      "asal": "presentasi.pptx",
+      "kategori": "dokumen",
+      "tujuan": "dokumen/dokumen_004.pptx"
+    },
+    {
+      "asal": "screenshot_2026.png",
+      "kategori": "gambar",
+      "tujuan": "gambar/gambar_004.png"
+    },
+    {
+      "asal": "tanpa_ekstensi",
+      "kategori": "lainnya",
+      "tujuan": "lainnya/lainnya_004"
+    }
+  ]
+}

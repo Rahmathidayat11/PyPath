@@ -1,0 +1,93 @@
+{
+  "folder_sampel": "12_sampel",
+  "jumlah_file": 6,
+  "file_mencurigakan": [
+    "laporan_keuangan.txt",
+    "surat_tugas.txt"
+  ],
+  "file_entropi_tinggi": [
+    "data_acak.bin"
+  ],
+  "detail": [
+    {
+      "file": "arsip.zip",
+      "ekstensi": "zip",
+      "ukuran": 149,
+      "tipe_terdeteksi": "ZIP archive (docx/xlsx/jar)",
+      "ekstensi_wajar": "zip",
+      "ekstensi_cocok": true,
+      "entropi": 4.3598,
+      "klasifikasi_entropi": "rendah (teks biasa)",
+      "string_contoh": [
+        "baca_aku.txt",
+        "baca_aku.txtPK"
+      ]
+    },
+    {
+      "file": "catatan_rapat.txt",
+      "ekstensi": "txt",
+      "ukuran": 816,
+      "tipe_terdeteksi": "Teks (ASCII/UTF-8)",
+      "ekstensi_wajar": "txt",
+      "ekstensi_cocok": true,
+      "entropi": 4.617,
+      "klasifikasi_entropi": "rendah (teks biasa)",
+      "string_contoh": [
+        "Laporan Rapat Tim Keamanan",
+        "Tanggal: 1 November 2026",
+        "Peserta: budi, sari, andi"
+      ]
+    },
+    {
+      "file": "data_acak.bin",
+      "ekstensi": "bin",
+      "ukuran": 4096,
+      "tipe_terdeteksi": "Data biner tidak dikenal",
+      "ekstensi_wajar": "",
+      "ekstensi_cocok": null,
+      "entropi": 7.9559,
+      "klasifikasi_entropi": "sangat tinggi (terkompresi / terenkripsi)",
+      "string_contoh": [
+        "|iZkxgt,",
+        "\"zscHp",
+        "(^Tqs@+w"
+      ]
+    },
+    {
+      "file": "foto_liburan.png",
+      "ekstensi": "png",
+      "ukuran": 463,
+      "tipe_terdeteksi": "PNG image",
+      "ekstensi_wajar": "png",
+      "ekstensi_cocok": true,
+      "entropi": 7.3947,
+      "klasifikasi_entropi": "tinggi (terkompresi)",
+      "string_contoh": []
+    },
+    {
+      "file": "laporan_keuangan.txt",
+      "ekstensi": "txt",
+      "ukuran": 148,
+      "tipe_terdeteksi": "GZIP compressed",
+      "ekstensi_wajar": "gz",
+      "ekstensi_cocok": false,
+      "entropi": 6.6551,
+      "klasifikasi_entropi": "tinggi (terkompresi)",
+      "string_contoh": []
+    },
+    {
+      "file": "surat_tugas.txt",
+      "ekstensi": "txt",
+      "ukuran": 41,
+      "tipe_terdeteksi": "PDF document",
+      "ekstensi_wajar": "pdf",
+      "ekstensi_cocok": false,
+      "entropi": 4.4427,
+      "klasifikasi_entropi": "rendah (teks biasa)",
+      "string_contoh": [
+        "%PDF-1.4",
+        "% dummy pdf untuk latihan"
+      ]
+    }
+  ]
+}

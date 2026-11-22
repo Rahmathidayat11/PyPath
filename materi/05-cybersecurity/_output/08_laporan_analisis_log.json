@@ -1,0 +1,63 @@
+{
+  "sumber_log": "08_sample_auth.log",
+  "total_baris": 22,
+  "total_terbaca": 22,
+  "ambang_gagal_brute_force": 5,
+  "statistik": {
+    "gagal": 19,
+    "sukses": 3,
+    "ip_unik": 6,
+    "user_unik": 10
+  },
+  "ip_brute_force": [
+    {
+      "ip": "203.0.113.45",
+      "gagal": 6,
+      "sukses": 1
+    },
+    {
+      "ip": "198.51.100.77",
+      "gagal": 5,
+      "sukses": 0
+    },
+    {
+      "ip": "198.51.100.200",
+      "gagal": 5,
+      "sukses": 0
+    }
+  ],
+  "sukses_setelah_banyak_gagal": [
+    {
+      "ip": "203.0.113.45",
+      "user": "admin",
+      "jam": "02:12:40",
+      "gagal_sebelumnya": 6
+    }
+  ],
+  "ringkasan_per_jam": {
+    "02:00": {
+      "GAGAL": 6,
+      "SUKSES": 1
+    },
+    "03:00": {
+      "GAGAL": 5,
+      "SUKSES": 0
+    },
+    "09:00": {
+      "GAGAL": 2,
+      "SUKSES": 1
+    },
+    "10:00": {
+      "GAGAL": 0,
+      "SUKSES": 1
+    },
+    "11:00": {
+      "GAGAL": 1,
+      "SUKSES": 0
+    },
+    "23:00": {
+      "GAGAL": 5,
+      "SUKSES": 0
+    }
+  }
+}

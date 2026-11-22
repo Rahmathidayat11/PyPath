@@ -1,0 +1,240 @@
+{
+  "platform": {
+    "sistem": "Windows",
+    "rilis": "11",
+    "arsitektur": "AMD64",
+    "python": "3.12.12"
+  },
+  "hostname": "hua",
+  "ip_lokal": "10.84.218.200",
+  "interface": [
+    {
+      "indeks": 20,
+      "nama": "ethernet_0"
+    },
+    {
+      "indeks": 21,
+      "nama": "ethernet_1"
+    },
+    {
+      "indeks": 22,
+      "nama": "ethernet_2"
+    },
+    {
+      "indeks": 32,
+      "nama": "ethernet_3"
+    },
+    {
+      "indeks": 33,
+      "nama": "ethernet_4"
+    },
+    {
+      "indeks": 34,
+      "nama": "ethernet_5"
+    },
+    {
+      "indeks": 35,
+      "nama": "ethernet_6"
+    },
+    {
+      "indeks": 36,
+      "nama": "ethernet_7"
+    },
+    {
+      "indeks": 37,
+      "nama": "ethernet_8"
+    },
+    {
+      "indeks": 9,
+      "nama": "ethernet_32768"
+    },
+    {
+      "indeks": 10,
+      "nama": "ethernet_32769"
+    },
+    {
+      "indeks": 5,
+      "nama": "ethernet_32770"
+    },
+    {
+      "indeks": 15,
+      "nama": "ethernet_32771"
+    },
+    {
+      "indeks": 19,
+      "nama": "ethernet_32772"
+    },
+    {
+      "indeks": 14,
+      "nama": "ethernet_32773"
+    },
+    {
+      "indeks": 2,
+      "nama": "ethernet_32774"
+    },
+    {
+      "indeks": 11,
+      "nama": "ppp_32768"
+    },
+    {
+      "indeks": 1,
+      "nama": "loopback_0"
+    },
+    {
+      "indeks": 23,
+      "nama": "wireless_0"
+    },
+    {
+      "indeks": 24,
+      "nama": "wireless_1"
+    },
+    {
+      "indeks": 25,
+      "nama": "wireless_2"
+    },
+    {
+      "indeks": 26,
+      "nama": "wireless_3"
+    },
+    {
+      "indeks": 27,
+      "nama": "wireless_4"
+    },
+    {
+      "indeks": 28,
+      "nama": "wireless_5"
+    },
+    {
+      "indeks": 29,
+      "nama": "wireless_6"
+    },
+    {
+      "indeks": 30,
+      "nama": "wireless_7"
+    },
+    {
+      "indeks": 31,
+      "nama": "wireless_8"
+    },
+    {
+      "indeks": 38,
+      "nama": "wireless_9"
+    },
+    {
+      "indeks": 39,
+      "nama": "wireless_10"
+    },
+    {
+      "indeks": 40,
+      "nama": "wireless_11"
+    },
+    {
+      "indeks": 41,
+      "nama": "wireless_12"
+    },
+    {
+      "indeks": 4,
+      "nama": "wireless_32768"
+    },
+    {
+      "indeks": 18,
+      "nama": "wireless_32769"
+    },
+    {
+      "indeks": 8,
+      "nama": "wireless_32770"
+    },
+    {
+      "indeks": 13,
+      "nama": "tunnel_32512"
+    },
+    {
+      "indeks": 7,
+      "nama": "tunnel_32513"
+    },
+    {
+      "indeks": 3,
+      "nama": "tunnel_32514"
+    },
+    {
+      "indeks": 17,
+      "nama": "tunnel_32768"
+    },
+    {
+      "indeks": 12,
+      "nama": "tunnel_32769"
+    },
+    {
+      "indeks": 6,
+      "nama": "tunnel_32770"
+    },
+    {
+      "indeks": 16,
+      "nama": "tunnel_32771"
+    }
+  ],
+  "localhost": [
+    {
+      "host": "localhost",
+      "port": 80,
+      "ip": "::1",
+      "keluarga": "IPv6"
+    },
+    {
+      "host": "localhost",
+      "port": 80,
+      "ip": "127.0.0.1",
+      "keluarga": "IPv4"
+    }
+  ],
+  "dns_lokal": [
+    {
+      "nama": "hua",
+      "ip": [
+        "10.84.218.200"
+      ]
+    },
+    {
+      "nama": "localhost",
+      "ip": [
+        "127.0.0.1"
+      ]
+    }
+  ],
+  "dns_publik_example_com": [
+    "104.20.23.154",
+    "172.66.147.243"
+  ],
+  "port_referensi": [
+    {
+      "port": 22,
+      "protokol": "tcp",
+      "layanan": "SSH - akses remote terenkripsi"
+    },
+    {
+      "port": 53,
+      "protokol": "udp",
+      "layanan": "DNS - menerjemahkan nama domain ke IP"
+    },
+    {
+      "port": 80,
+      "protokol": "tcp",
+      "layanan": "HTTP - web tanpa enkripsi"
+    },
+    {
+      "port": 443,
+      "protokol": "tcp",
+      "layanan": "HTTPS - web terenkripsi TLS"
+    },
+    {
+      "port": 3306,
+      "protokol": "tcp",
+      "layanan": "MySQL"
+    },
+    {
+      "port": 5432,
+      "protokol": "tcp",
+      "layanan": "PostgreSQL"
+    }
+  ]
+}

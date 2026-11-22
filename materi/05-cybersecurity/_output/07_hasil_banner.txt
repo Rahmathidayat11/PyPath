@@ -1,0 +1,72 @@
+=== 1. Apa itu banner grabbing? ===
+Banyak layanan langsung mengirim teks pembuka saat koneksi dibuka.
+Teks itu disebut banner dan sering memuat nama produk + versi + OS.
+Penyerang memakainya untuk mencocokkan versi dengan celah yang sudah
+dipublikasikan. Bagi defender, ini pengingat: kurangi informasi yang
+dibocorkan dan selalu tambal perangkat lunak.
+
+=== 2. Menyalakan dua server lokal tiruan ===
+Server SSH  tiruan -> 127.0.0.1:49482
+Server HTTP tiruan -> 127.0.0.1:49483
+Kedua server hanya hidup selama skrip ini berjalan.
+
+=== 3. Mengambil banner SSH ===
+Banner mentah:
+  SSH-2.0-OpenSSH_7.4p1 Debian-10+deb9u7
+Hasil parsing:
+  protokol : SSH 2.0
+  produk   : OpenSSH
+  versi    : 7.4p1
+  platform : Debian-10+deb9u7
+
+Informasi yang bocor:
+  - nama produk dan versi persis (OpenSSH 7.4p1) -> mudah dicari CVE-nya
+  - distribusi dan paket turunan (Debian-10+deb9u7) -> menebak patch level
+  - protokol SSH 2.0 -> memastikan layanan yang dilawan memang SSH
+
+=== 4. Mengambil banner HTTP ===
+Banner mentah (baris pertama):
+  HTTP/1.1 200 OK
+Hasil parsing:
+  status       : HTTP/1.1 200 OK
+  server       : Apache/2.4.29 (Ubuntu)
+  x-powered-by : PHP/7.2.24
+Versi yang terekstrak:
+  Apache : 2.4.29
+  PHP    : 7.2.24
+
+Informasi yang bocor:
+  - web server + versi (Apache 2.4.29) -> pencocokan daftar kerentanan
+  - teknologi backend (PHP 7.2.24) -> versi ini sudah tidak didukung
+  - sistem operasi (Ubuntu) -> mempersempit tebakan paket dan kernel
+  - header X-Powered-By memang tidak perlu dikirim ke publik
+
+=== 5. Setelah server dimatikan: koneksi gagal ===
+Server yang mati tidak lagi menerima koneksi. Tergantung sistem operasi,
+socket bisa langsung mendapat 'connection refused' atau menunggu timeout.
+Kedua server demo sudah ditutup.
+  Gagal mengambil banner dari port 49482: timed out
+  Gagal mengambil banner dari port 49483: timed out
+Banner SSH  setelah tutup : tidak ada
+Banner HTTP setelah tutup : tidak ada
+Tidak ada thread atau koneksi yang dibiarkan terbuka di akhir program.
+
+=== 6. Dampak dan cara menutup kebocoran banner ===
+Dampak:
+  - versi yang bocor mempersingkat pekerjaan pencarian celah (recon).
+  - penyerang bisa memilih eksploit yang paling cocok tanpa menebak.
+  - informasi OS/teknologi membantu menyusun serangan lanjutan.
+
+Mitigasi di sisi defender:
+  - Apache: ServerTokens Prod dan ServerSignature Off.
+  - PHP: expose_php = Off agar X-Powered-By tidak dikirim.
+  - SSH: Banner kustom yang netral, atau batasi akses lewat firewall.
+  - Kirim header minimum; jangan tampilkan versi di halaman error.
+  - Selalu perbarui perangkat lunak; versi lama bukan hanya 'bocor',
+    tetapi juga benar-benar rentan.
+  - Batasi layanan yang terbuka ke internet dan catat percobaan koneksi.
+
+Catatan etika:
+  - Banner grabbing sepenuhnya hanya membaca teks yang dikirim server.
+  - Tetap hanya lakukan pada sistem milik sendiri atau yang berizin.
+  - Simpan hasil pemindaian sebagai bukti izin dan dokumentasi.

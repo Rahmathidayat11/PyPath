@@ -1,0 +1,14 @@
+# Modul 02 - Menengah Python
+#
+# Seluruh contoh pada modul ini hanya memakai standard library Python,
+# sehingga tidak ada paket pihak ketiga yang wajib dipasang.
+#
+# Jalankan langsung dengan Python 3.12:
+#   python 01_type_hint_dataclass.py
+#
+# Opsional, tidak dibutuhkan agar file berjalan:
+#   mypy    -> pemeriksaan tipe statis pada 01_type_hint_dataclass.py
+#   pytest  -> alternatif menjalankan test pada 08_testing_unittest.py
+#
+# Contoh instalasi opsional:
+#   python -m pip install mypy pytest

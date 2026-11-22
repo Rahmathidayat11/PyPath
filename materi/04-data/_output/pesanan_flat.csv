@@ -1,0 +1,14 @@
+id_pesanan,tanggal,nama_pelanggan,kota,status,produk,qty,harga,subtotal,catatan
+ORD-001,2026-01-05,Budi Santoso,Bandung,selesai,Laptop,1,8500000,8500000,
+ORD-001,2026-01-05,Budi Santoso,Bandung,selesai,Mouse,2,150000,300000,
+ORD-002,2026-01-06,Sari Dewi,Jakarta,selesai,Monitor,2,2200000,4400000,
+ORD-003,2026-01-08,Andi,Surabaya,selesai,Keyboard,1,350000,350000,
+ORD-003,2026-01-08,Andi,Surabaya,selesai,Headset,1,650000,650000,
+ORD-003,2026-01-08,Andi,Surabaya,selesai,Webcam,1,480000,480000,
+ORD-004,2026-01-09,Rina,TIDAK DIKETAHUI,selesai,Mouse,3,150000,450000,
+ORD-005,2026-01-11,Tono,Medan,dibatalkan,-,0,0,0,tanpa item
+ORD-006,2026-01-12,Lina,Bandung,selesai,Laptop,2,0,0,harga hilang
+ORD-007,2026-01-14,Tanpa Nama,TIDAK DIKETAHUI,selesai,Headset,1,650000,650000,
+ORD-008,2026-01-15,Maya,Jakarta,diproses,-,0,0,0,key items hilang; tanpa item
+ORD-009,2026-01-17,Fajar,Yogyakarta,selesai,Monitor,1,2200000,2200000,
+ORD-009,2026-01-17,Fajar,Yogyakarta,selesai,Keyboard,2,350000,700000,

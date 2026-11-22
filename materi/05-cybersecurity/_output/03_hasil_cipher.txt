@@ -1,0 +1,96 @@
+=== 1. Cipher Caesar ===
+Ide: setiap huruf digeser sejauh n posisi dalam alfabet (mod 26).
+Huruf non-alfabet, spasi, dan tanda baca dibiarkan apa adanya.
+
+Plaintext  : SERANGAN FAJAR TIBA SAAT KOTA MASIH TIDUR
+Geser      : 7
+Ciphertext : ZLYHUNHU MHQHY APIH ZHHA RVAH THZPO APKBY
+Dekripsi    : SERANGAN FAJAR TIBA SAAT KOTA MASIH TIDUR
+Utuh?       : True
+
+=== 2. Bruteforce 26 kemungkinan pergeseran ===
+Kunci Caesar hanya 26 kemungkinan, jadi bisa dicoba semuanya
+dalam waktu kurang dari satu milidetik. Tidak perlu kunci sama sekali.
+  geser  0: ZLYHUNHU MHQHY APIH ZHHA RVAH THZP
+  geser  1: YKXGTMGT LGPGX ZOHG YGGZ QUZG SGYO
+  geser  2: XJWFSLFS KFOFW YNGF XFFY PTYF RFXN
+  geser  3: WIVERKER JENEV XMFE WEEX OSXE QEWM
+  geser  4: VHUDQJDQ IDMDU WLED VDDW NRWD PDVL
+  geser  5: UGTCPICP HCLCT VKDC UCCV MQVC OCUK
+  geser  6: TFSBOHBO GBKBS UJCB TBBU LPUB NBTJ
+  geser  7: SERANGAN FAJAR TIBA SAAT KOTA MASI  <-- kunci benar
+  geser  8: RDQZMFZM EZIZQ SHAZ RZZS JNSZ LZRH
+  geser  9: QCPYLEYL DYHYP RGZY QYYR IMRY KYQG
+  geser 10: PBOXKDXK CXGXO QFYX PXXQ HLQX JXPF
+  geser 11: OANWJCWJ BWFWN PEXW OWWP GKPW IWOE
+  geser 12: NZMVIBVI AVEVM ODWV NVVO FJOV HVND
+  geser 13: MYLUHAUH ZUDUL NCVU MUUN EINU GUMC
+  geser 14: LXKTGZTG YTCTK MBUT LTTM DHMT FTLB
+  geser 15: KWJSFYSF XSBSJ LATS KSSL CGLS ESKA
+  geser 16: JVIREXRE WRARI KZSR JRRK BFKR DRJZ
+  geser 17: IUHQDWQD VQZQH JYRQ IQQJ AEJQ CQIY
+  geser 18: HTGPCVPC UPYPG IXQP HPPI ZDIP BPHX
+  geser 19: GSFOBUOB TOXOF HWPO GOOH YCHO AOGW
+  geser 20: FRENATNA SNWNE GVON FNNG XBGN ZNFV
+  geser 21: EQDMZSMZ RMVMD FUNM EMMF WAFM YMEU
+  geser 22: DPCLYRLY QLULC ETML DLLE VZEL XLDT
+  geser 23: COBKXQKX PKTKB DSLK CKKD UYDK WKCS
+  geser 24: BNAJWPJW OJSJA CRKJ BJJC TXCJ VJBR
+  geser 25: AMZIVOIV NIRIZ BQJI AIIB SWBI UIAQ
+
+Mata manusia langsung menemukan baris yang 'bermakna'. Komputer bisa
+melakukannya otomatis dengan memberi skor setiap calon (lihat bagian 3).
+
+=== 3. Pemberian skor otomatis ===
+Skor = jumlah kemunculan kata umum Indonesia/Inggris yang ditemukan.
+Semakin banyak kata yang cocok, semakin besar kemungkinan kunci benar.
+5 calon teratas berdasarkan skor kata:
+  geser  7 | skor  35 | SERANGAN FAJAR TIBA SAAT KOTA MASIH TIDU
+  geser 25 | skor   0 | AMZIVOIV NIRIZ BQJI AIIB SWBI UIAQP BQLC
+  geser 24 | skor   0 | BNAJWPJW OJSJA CRKJ BJJC TXCJ VJBRQ CRMD
+  geser 23 | skor   0 | COBKXQKX PKTKB DSLK CKKD UYDK WKCSR DSNE
+  geser 22 | skor   0 | DPCLYRLY QLULC ETML DLLE VZEL XLDTS ETOF
+Kunci tertebak: 7
+
+=== 4. Frequency analysis sederhana ===
+Dalam bahasa Indonesia, huruf paling sering adalah 'A', lalu 'N'/'E'.
+Pada cipher Caesar, peringkat frekuensi TIDAK berubah, hanya bergeser.
+Jadi: huruf tersering di ciphertext - huruf tersering di bahasa biasa
+= perkiraan nilai geser.
+Huruf tersering di ciphertext: H=9, A=4, Z=3, Y=3, P=3
+Jika 'H' sebenarnya 'A' -> geser 7: SERANGAN FAJAR TIBA SAAT KOTA MASIH TIDU
+Jika 'H' sebenarnya 'E' -> geser 3: WIVERKER JENEV XMFE WEEX OSXE QEWML XMHY
+Hasil dengan asumsi 'a' langsung terbaca sebagai kalimat yang benar.
+
+=== 5. Cipher Vigenere ===
+Ide: Caesar dengan geser yang berubah tiap huruf sesuai kunci kata.
+Kunci diulang sepanjang plaintext. Contoh kunci 'KUNCI' -> geser K=10,
+U=20, N=13, C=2, I=8, lalu kembali ke K.
+Plaintext  : Keamanan informasi bukan hanya soal algoritma enkripsi yang kuat. Banyak kebocoran data terjadi karena kunci disimpan di tempat yang salah, kata sandi dipakai ulang, dan pembaruan sistem ditunda terlalu lama. Latihan rutin dan pencatatan kejadian membantu tim merespons insiden dengan tenang dan terukur.
+Kunci      : KUNCI
+Ciphertext : Uynoixua kvpieoicc owskh ucviu fqiv uyiwbcgoi ohxtqzmv aixa xwid. Vnpgke xgjywbtix xnvi dyelinc xczohn mcxwv fqcczrix xv vmwjnv gkht uivuu, midu fcvnc qkxkenk cvuai, lkh cguluewix mvubog qkbehqc bolycte fnoi. Vugkpkh ewbsh qcv zyaeidugcv uywclsua omwvnpbe nvo uolruxyhf kvccqgv nyaiix nrpixa qcv dyewsel.
+Dekripsi   : Keamanan informasi bukan hanya soal algoritma enkripsi yang kuat. Banyak kebocoran data terjadi karena kunci disimpan di tempat yang salah, kata sandi dipakai ulang, dan pembaruan sistem ditunda terlalu lama. Latihan rutin dan pencatatan kejadian membantu tim merespons insiden dengan tenang dan terukur.
+Utuh?      : True
+
+=== 6. Indeks koinsiden (index of coincidence) ===
+Ukuran kerataan distribusi huruf. Nilai tinggi = distribusi mirip
+bahasa asli; nilai rendah = huruf sudah 'diratakan' oleh cipher.
+Rumus: jumlah n(n-1) tiap huruf dibagi N(N-1).
+Plaintext       : 0.0842  (acuan bahasa Indonesia sekitar 0,07-0,08)
+Caesar (geser 7): 0.0842  (sama dengan plaintext: hanya bergeser)
+Vigenere        : 0.0482  (turun, mendekati acak 0,038)
+
+Penurunan IoC pada Vigenere terjadi karena satu huruf plaintext bisa
+menjadi huruf ciphertext yang berbeda-beda. Ini menyulitkan frequency
+analysis naif, tetapi belum tentu cukup untuk menahan analisis lanjutan.
+
+=== 7. Kenapa cipher klasik tidak aman? ===
+  1. Ruang kunci terlalu kecil: Caesar 26, Vigenere sangat terbatas.
+  2. Struktur bahasa tetap bocor: frekuensi huruf, pola kata, IoC.
+  3. Vigenere bisa dipecah dengan Kasiski/friedman untuk menemukan
+     panjang kunci, lalu tiap kolom dipecah seperti Caesar terpisah.
+  4. Tidak ada integritas: ciphertext bisa diubah tanpa terdeteksi.
+  5. Semua operasi hanya substitusi, tidak ada difusi antar-huruf.
+
+Untuk data nyata gunakan AES-GCM, ChaCha20-Poly1305, atau Fernet
+(lihat 02_enkripsi_simetris.py). Cipher klasik hanya untuk puzzle.

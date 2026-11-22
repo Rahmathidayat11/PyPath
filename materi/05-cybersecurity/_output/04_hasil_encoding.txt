@@ -1,0 +1,105 @@
+=== 1. Encoding bukan enkripsi ===
+Encoding  : mengubah bentuk data agar aman dikirim/disimpan (tanpa kunci).
+Encryption: menyembunyikan isi data dengan kunci; tanpa kunci tidak terbaca.
+
+base64, hex, URL encoding, dan rot13 SEMUANYA bisa dibalik tanpa kunci.
+Jadi base64 TIDAK mengamankan password, token, atau data sensitif.
+
+=== 2. Base64 ===
+Base64 memetakan 3 byte (24 bit) menjadi 4 karakter dari 64 simbol.
+Hasilnya selalu ~33% lebih panjang dari data asli.
+Teks asli     : Rahasia negara: kopi pagi jam 7
+Base64 encode : UmFoYXNpYSBuZWdhcmE6IGtvcGkgcGFnaSBqYW0gNw==
+Base64 decode : Rahasia negara: kopi pagi jam 7
+Panjang       : 31 byte -> 44 karakter (42% lebih panjang)
+URL-safe b64  : ZGF0YT91c2VyPWFkbWluJnJvbGU9dXNlcg==
+Varian urlsafe mengganti '+' menjadi '-' dan '/' menjadi '_' agar aman
+ditempatkan di URL maupun query string.
+
+=== 3. Hex (basis 16) ===
+Setiap byte menjadi dua karakter 0-9a-f. Populer untuk hash, dump, dan
+debugging karena mudah dibaca manusia.
+Hex encode : 52616861736961206e65676172613a206b6f70692070616769206a616d2037
+Hex decode : Rahasia negara: kopi pagi jam 7
+Ukuran     : 1 byte -> 2 karakter hex (100% lebih panjang)
+
+=== 4. URL encoding (percent-encoding) ===
+Karakter yang tidak aman di URL diganti '%' + kode hex-nya.
+Teks asli   : cari=keamanan siber&kota=Jakarta&catatan=100% aman
+quote       : cari%3Dkeamanan%20siber%26kota%3DJakarta%26catatan%3D100%25%20aman
+quote_plus  : cari%3Dkeamanan+siber%26kota%3DJakarta%26catatan%3D100%25+aman
+unquote     : cari=keamanan siber&kota=Jakarta&catatan=100% aman
+quote() memakai %20 untuk spasi, quote_plus() memakai '+'
+
+=== 5. rot13 ===
+rot13 = Caesar dengan geser 13. Encode dan decode memakai fungsi sama.
+Sering dipakai untuk menyamarkan spoiler, bukan untuk keamanan.
+Asli   : Password admin ada di lemari
+rot13  : Cnffjbeq nqzva nqn qv yrznev
+Kembali: Password admin ada di lemari
+
+=== 6. Deteksi string base64 ===
+Ciri base64: panjang minimal 8 dan kelipatan 4, hanya A-Z a-z 0-9 + / =,
+dan hasil decode-nya sebagian besar berupa teks yang bisa dibaca.
+String                                      Panjang  Terdeteksi base64?
+------------------------------------------------------------------------
+UmFoYXNpYSBuZWdhcmE6IGtvcGkgcGFnaSBqYW0...  44       YA
+SGVsbG8gZHVuaWE=                            16       YA
+password                                    8        tidak
+Ini kalimat biasa dengan spasi              30       tidak
+QUJD                                        4        tidak
+52616861736961206e65676172613a206b6f706...  62       tidak
+abc123def                                   9        tidak
+
+'password' lolos sebagai kelipatan 4 dan karakter valid, tetapi hasil
+decode-nya byte acak sehingga ditolak oleh uji keterbacaan.
+Deteksi seperti ini hanya heuristik: selalu konfirmasi hasil decode.
+
+=== 7. Membaca payload JWT (tanpa verifikasi signature) ===
+JWT = header.payload.signature, masing-masing base64url.
+Ingat: bagian header dan payload hanya di-encode, bukan dienkripsi.
+Siapa pun bisa membacanya. Signature hanya membuktikan keaslian.
+Token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkJ1ZGkgU2FudG9zbyIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzM1Njg5NjAwLCJleHAiOjE3MzU3NzYwMDB9.mSDnTqgC38vWFon6Nh8Kpo4I2DOFRf9nL7ZL-kW80WI
+
+Header (hasil decode):
+{
+  "alg": "HS256",
+  "typ": "JWT"
+}
+Payload (hasil decode):
+{
+  "sub": "1234567890",
+  "name": "Budi Santoso",
+  "role": "user",
+  "iat": 1735689600,
+  "exp": 1735776000
+}
+Signature (base64url, 43 karakter): mSDnTqgC38vWFon6Nh8Kpo4I...
+
+Informasi yang bocor dari payload:
+  - identitas user : 1234567890 (Budi Santoso)
+  - hak akses      : user
+  - waktu terbit   : 1735689600 (epoch detik)
+  - waktu kedaluwarsa: 1735776000 (epoch detik)
+
+Karena isi token terbaca, JANGAN pernah menaruh password, nomor kartu,
+atau data pribadi sensitif di payload JWT.
+
+=== 8. Kenapa signature wajib diverifikasi ===
+Penyerang bisa mengubah payload (misal role menjadi admin), tetapi
+tidak bisa membuat signature baru tanpa kunci rahasia server.
+Token asli valid        : True
+Role pada token palsu   : admin
+Token palsu valid       : False
+
+Decode saja akan 'percaya' role=admin. Verifikasi signature menolaknya.
+Selain signature, server juga harus memeriksa klaim exp (kedaluwarsa),
+iss (penerbit), dan aud (audiens) agar token tidak bisa dipakai ulang.
+
+=== 9. Ringkasan ===
+  - Encoding = format, bukan keamanan; selalu bisa dibalik tanpa kunci.
+  - base64 +33%, hex +100%, URL encoding untuk karakter khusus.
+  - rot13 hanya mainan; jangan pernah dipakai untuk melindungi data.
+  - Deteksi base64 bersifat heuristik, selalu cek hasil decode.
+  - JWT payload bisa dibaca siapa pun: jangan simpan data sensitif.
+  - Verifikasi signature dan klaim exp/iss/aud di sisi server.

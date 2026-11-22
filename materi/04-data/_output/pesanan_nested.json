@@ -1,0 +1,148 @@
+[
+  {
+    "id": "ORD-001",
+    "tanggal": "2026-01-05",
+    "status": "selesai",
+    "pelanggan": {
+      "nama": "Budi Santoso",
+      "kota": "Bandung"
+    },
+    "items": [
+      {
+        "produk": "Laptop",
+        "qty": 1,
+        "harga": 8500000
+      },
+      {
+        "produk": "Mouse",
+        "qty": 2,
+        "harga": 150000
+      }
+    ]
+  },
+  {
+    "id": "ORD-002",
+    "tanggal": "2026-01-06",
+    "status": "selesai",
+    "pelanggan": {
+      "nama": "Sari Dewi",
+      "kota": "Jakarta"
+    },
+    "items": [
+      {
+        "produk": "Monitor",
+        "qty": 2,
+        "harga": 2200000
+      }
+    ]
+  },
+  {
+    "id": "ORD-003",
+    "tanggal": "2026-01-08",
+    "status": "selesai",
+    "pelanggan": {
+      "nama": "Andi",
+      "kota": "Surabaya"
+    },
+    "items": [
+      {
+        "produk": "Keyboard",
+        "qty": 1,
+        "harga": 350000
+      },
+      {
+        "produk": "Headset",
+        "qty": 1,
+        "harga": 650000
+      },
+      {
+        "produk": "Webcam",
+        "qty": 1,
+        "harga": 480000
+      }
+    ]
+  },
+  {
+    "id": "ORD-004",
+    "tanggal": "2026-01-09",
+    "status": "selesai",
+    "pelanggan": {
+      "nama": "Rina"
+    },
+    "items": [
+      {
+        "produk": "Mouse",
+        "qty": 3,
+        "harga": 150000
+      }
+    ]
+  },
+  {
+    "id": "ORD-005",
+    "tanggal": "2026-01-11",
+    "status": "dibatalkan",
+    "pelanggan": {
+      "nama": "Tono",
+      "kota": "Medan"
+    },
+    "items": []
+  },
+  {
+    "id": "ORD-006",
+    "tanggal": "2026-01-12",
+    "status": "selesai",
+    "pelanggan": {
+      "nama": "Lina",
+      "kota": "Bandung"
+    },
+    "items": [
+      {
+        "produk": "Laptop",
+        "qty": 2
+      }
+    ]
+  },
+  {
+    "id": "ORD-007",
+    "tanggal": "2026-01-14",
+    "status": "selesai",
+    "pelanggan": null,
+    "items": [
+      {
+        "produk": "Headset",
+        "qty": 1,
+        "harga": 650000
+      }
+    ]
+  },
+  {
+    "id": "ORD-008",
+    "tanggal": "2026-01-15",
+    "status": "diproses",
+    "pelanggan": {
+      "nama": "Maya",
+      "kota": "Jakarta"
+    }
+  },
+  {
+    "id": "ORD-009",
+    "tanggal": "2026-01-17",
+    "status": "selesai",
+    "pelanggan": {
+      "nama": "Fajar",
+      "kota": "Yogyakarta"
+    },
+    "items": [
+      {
+        "produk": "Monitor",
+        "qty": 1,
+        "harga": 2200000
+      },
+      {
+        "produk": "Keyboard",
+        "qty": 2,
+        "harga": 350000
+      }
+    ]
+  }
+]

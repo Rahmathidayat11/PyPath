@@ -1,0 +1,27 @@
+{
+  "gambar": {
+    "lebar": 96,
+    "tinggi": 48,
+    "total_byte_piksel": 13824,
+    "file_asli": "10_gambar_asli.ppm",
+    "file_stego": "10_gambar_stego.ppm"
+  },
+  "pesan": {
+    "panjang_byte": 78,
+    "kapasitas_byte": 1728,
+    "identik_setelah_ekstraksi": true
+  },
+  "kualitas": {
+    "byte_berubah": 334,
+    "persen_berubah": 2.4161,
+    "selisih_maks": 1,
+    "psnr_db": 64.3
+  },
+  "keterbatasan": [
+    "Kapasitas hanya 1 bit per byte piksel (~1/8 ukuran data gambar).",
+    "Hancur oleh kompresi lossy (JPEG), resize, atau filter.",
+    "Tidak tahan analisis statistik lanjutan (chi-square, RS analysis).",
+    "Penanda yang mudah ditebak membuat pesan mudah ditemukan.",
+    "Bukan pengganti enkripsi: pesan tetap harus dienkripsi."
+  ]
+}

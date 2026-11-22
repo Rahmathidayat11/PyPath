@@ -1,0 +1,75 @@
+=== 1. Konsep enkripsi simetris ===
+Enkripsi simetris = satu kunci untuk mengunci dan membuka pesan.
+
+  plaintext + kunci --> [ enkripsi ] --> ciphertext
+  ciphertext + kunci --> [ dekripsi ] --> plaintext
+
+Kunci harus tetap rahasia dan dibagikan lewat kanal aman (key exchange).
+Kelebihan: cepat, cocok untuk data besar. Kelemahan: distribusi kunci.
+
+=== 2. Stream cipher XOR (edukasi, TIDAK aman untuk produksi) ===
+Kunci pendek diperluas menjadi keystream panjang lewat SHA-256 + counter.
+Ciphertext = plaintext XOR keystream. XOR bersifat simetris, jadi
+operasi yang sama dipakai untuk enkripsi maupun dekripsi.
+Kunci      : 'kunci-demo-modul05' (18 byte)
+Plaintext  : Transfer 1250000 ke rekening 1234567890
+Ciphertext : bac3cc7589b9ff43edb67802fec1ff1fbfd14e3f1775fa5f61dfb79f53266261c0646685876448
+Dekripsi    : Transfer 1250000 ke rekening 1234567890
+Utuh?       : True
+
+=== 3. Kelemahan A: keystream dipakai ulang ===
+Enkripsi dua pesan dengan kunci yang sama, lalu XOR kedua ciphertext.
+Hasilnya = XOR kedua plaintext, sehingga kunci saling menghapus.
+Plaintext A         : Transfer 1250000 ke rekening 1234567890
+Plaintext B         : Transfer 9000000 ke rekening 9999999999
+CT_A XOR CT_B       : 0000000000000000000802050000000000000000000000000000000000080b0a0d0c0f0e010009
+Pulihkan B tanpa kunci: Transfer 9000000 ke rekening 9999999999
+Berhasil?           : True
+
+Penyerang yang tahu/menebak salah satu plaintext langsung mendapat
+plaintext lainnya. Ini sebabnya stream cipher wajib memakai nonce/IV
+unik dan tidak boleh mengulang keystream (one-time pad rule).
+
+=== 4. Kelemahan B: tidak ada autentikasi ===
+Ubah satu byte ciphertext. Dekripsi tetap berjalan tanpa error,
+hanya hasilnya rusak. Tidak ada cara mendeteksi manipulasi.
+Ciphertext asli   : bac3cc7589b9ff43edb67802...
+Ciphertext diubah : bbc3cc7589b9ff43edb67802... (byte pertama di-flip)
+Hasil dekripsi    : 'Uransfer 1250000 ke rekening 1234567890'
+Tidak ada exception sama sekali -> pesan rusak tetap 'diterima'.
+Solusi: tambahkan MAC/HMAC atau pakai mode AEAD (GCM, ChaCha20-Poly1305).
+
+=== 5. Kelemahan C: kunci lemah mudah ditebak ===
+Kunci pendek/kata kamus bisa di-brute force. Bandingkan kunci lemah vs
+kunci acak 32 byte (256 bit) yang dibangkitkan secrets.token_bytes.
+Kandidat yang biasanya dicoba penyerang: 123456, password, rahasia, kunci
+Kunci demo kita ada di daftar? tidak (kebetulan)
+
+Kunci acak 256 bit: 261dda1ecb0db4276db24bb85690cc6a25af3b7b4cb331074107b316632d4dd9
+Ruang pencarian 2^256 kombinasi: tidak mungkin di-brute force.
+Kesimpulan: gunakan kunci acak, bukan frasa yang bisa ditebak.
+
+=== 6. Pembanding aman: Fernet (AES + HMAC) ===
+Fernet = AES-128-CBC untuk kerahasiaan + HMAC-SHA256 untuk integritas.
+Format token menyimpan timestamp dan IV, jadi selalu berbeda tiap enkripsi.
+
+Kunci Fernet : 4yhMOGfQYclWN3Sl2C_FXSGFpgOhGBH6lpTttsdZKYc=
+Plaintext    : Nomor kartu: 4111-1111-1111-1111, PIN: 4321
+Token        : gAAAAABq5yrOz-ph9IS6n3fnOCnHAgU-SEzcvDC5XVnI0D5NKJvtaqpXJ4Axcpb6k8SXan6QgebU4l3TntAVc_wHzr77EGrm2UZ0paX3fSbno9FeBgWLcRZoFYk7VxwaaHVHfg23k85y
+Dekripsi     : Nomor kartu: 4111-1111-1111-1111, PIN: 4321
+Utuh?        : True
+Salah kunci  : InvalidToken -> kunci salah ditolak dengan rapi
+Token diubah : InvalidToken -> manipulasi terdeteksi (integritas terjaga)
+
+Perhatikan dua perbedaan penting dari XOR di atas:
+  - kunci salah / data diubah SELALU melempar error (authenticated),
+  - enkripsi plaintext yang sama dua kali menghasilkan token berbeda,
+    karena IV dan timestamp ikut disertakan.
+  enkripsi kedua berbeda? True
+
+=== 7. Ringkasan ===
+  - Enkripsi simetris memakai satu kunci; distribusi kunci tetap masalah.
+  - XOR + SHA-256 hanyalah mainan edukasi: tanpa nonce, tanpa MAC.
+  - Keystream reuse = bencana; enkripsi harus selalu terautentikasi.
+  - Gunakan pustaka teruji (Fernet, AES-GCM) dan kunci acak 256 bit.
+  - Enkripsi bukan pengganti hashing password; keduanya beda tujuan.

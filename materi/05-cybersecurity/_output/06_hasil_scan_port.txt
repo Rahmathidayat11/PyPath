@@ -1,0 +1,50 @@
+PORT SCANNER EDUKASI - HANYA UNTUK SISTEM MILIK SENDIRI / BERIZIN
+==============================================================
+
+=== 1. Konsep port scanning ===
+Port adalah 'pintu' layanan pada sebuah host. Hasil TCP connect:
+  - port terbuka  -> ada layanan yang menerima koneksi (connect_ex = 0)
+  - port tertutup -> koneksi ditolak (connect_ex != 0)
+Scan hanya menghubungkan socket; tidak mengirim data atau eksploitasi.
+
+=== 2. Menyalakan server TCP lokal untuk demo ===
+Server demo berjalan di port: 49465, 49466, 49467
+Semua server terikat ke 127.0.0.1 dan hanya hidup selama demo.
+
+=== 3. Memindai 127.0.0.1 ===
+Jumlah port : 11
+Worker      : 50 thread
+Timeout     : 0.25 detik per port
+
+Port    Status    Keterangan
+------------------------------------------------
+22      closed    -
+80      closed    -
+443     closed    -
+49463   closed    -
+49464   closed    -
+49465   OPEN      server demo
+49466   OPEN      server demo
+49467   OPEN      server demo
+49468   closed    -
+49469   closed    -
+49470   closed    -
+
+Port terbuka ditemukan: [49465, 49466, 49467]
+Durasi scan             : 272 ms
+Sesuai server demo?      : True
+
+=== 4. Mematikan server lalu memindai ulang port yang sama ===
+Semua server demo sudah ditutup (thread di-join).
+Port server sekarang terbuka: tidak ada
+Durasi scan ulang           : 260 ms
+Setelah server mati, port langsung tertutup dan tidak ada koneksi
+yang menggantung di akhir program.
+
+=== 5. Catatan penting ===
+  - TCP connect scan mudah terdeteksi dan tercatat di log server.
+  - Scan SYN (half-open) butuh hak istimewa dan sengaja tidak dibuat di sini.
+  - Hasil 'closed' bisa berarti ditolak atau disaring firewall.
+  - Pemindaian hanya legal pada sistem milik sendiri / berizin.
+
+Selesai. Tidak ada proses atau koneksi yang dibiarkan berjalan.

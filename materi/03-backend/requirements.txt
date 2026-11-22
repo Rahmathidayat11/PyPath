@@ -1,0 +1,17 @@
+# Dependensi opsional untuk modul 03-backend.
+# Sebagian besar file hanya memakai standard library dan tetap jalan tanpa paket ini.
+#
+#   flask    -> dibutuhkan oleh 03_flask_crud.py
+#               (tanpa flask, file itu mencetak cara install lalu menjalankan demo logika)
+#   fastapi  -> dibutuhkan oleh 04_fastapi_crud.py
+#               (tanpa fastapi, file itu mencetak cara install lalu menjalankan demo logika)
+#   uvicorn  -> server ASGI untuk menjalankan 04_fastapi_crud.py --serve
+#   requests -> alternatif klien HTTP; 06_rest_client.py memakai urllib bawaan Python
+#
+# Cara install:
+#   pip install -r requirements.txt
+
+flask>=3.0
+fastapi>=0.100
+uvicorn>=0.23
+requests>=2.31

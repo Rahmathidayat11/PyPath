@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="refresh" content="10">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard Log Akses</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px; font-family: "Segoe UI", Tahoma, sans-serif;
+       background: #0f172a; color: #e2e8f0; }
+h1 { margin: 0 0 4px; font-size: 24px; }
+.sub { color: #94a3b8; font-size: 13px; margin-bottom: 20px; }
+.kartu { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+.kotak { flex: 1 1 180px; background: #1e293b; border: 1px solid #334155;
+         border-radius: 10px; padding: 14px 16px; }
+.kotak .label { color: #94a3b8; font-size: 12px; text-transform: uppercase; }
+.kotak .nilai { font-size: 26px; font-weight: 600; margin-top: 6px; }
+.panel { background: #1e293b; border: 1px solid #334155; border-radius: 10px;
+         padding: 16px; margin-bottom: 20px; }
+.panel h2 { margin: 0 0 12px; font-size: 15px; color: #cbd5e1; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #334155; }
+th { color: #94a3b8; font-weight: 500; }
+td.angka, th.angka { text-align: right; }
+.bar { height: 8px; background: #38bdf8; border-radius: 4px; min-width: 2px; }
+.bar.galat { background: #f87171; }
+.chart { display: flex; align-items: flex-end; gap: 4px; height: 170px;
+         padding-top: 8px; }
+.jam { flex: 1; display: flex; flex-direction: column; justify-content: flex-end;
+       align-items: center; height: 100%; }
+.jam .balok { width: 100%; background: #38bdf8; border-radius: 3px 3px 0 0; }
+.jam .tick { color: #64748b; font-size: 9px; margin-top: 4px; }
+footer { color: #64748b; font-size: 12px; }
+</style>
+</head>
+<body>
+<h1>Dashboard Log Akses</h1>
+<div class="sub">Diperbarui otomatis setiap 10 detik &middot; sumber: access.log</div>
+
+<div class="kartu">
+  <div class="kotak"><div class="label">Total permintaan</div>
+    <div class="nilai">240</div></div>
+  <div class="kotak"><div class="label">Error rate</div>
+    <div class="nilai">20.00%</div></div>
+  <div class="kotak"><div class="label">Alamat IP unik</div>
+    <div class="nilai">10</div></div>
+  <div class="kotak"><div class="label">Total byte</div>
+    <div class="nilai">804,968</div></div>
+</div>
+
+<div class="panel">
+  <h2>Status code</h2>
+  <table>
+    <thead><tr><th>Kode</th><th class="angka">Jumlah</th>
+      <th class="angka">Porsi</th><th>Distribusi</th></tr></thead>
+    <tbody><tr><td>200</td><td class="angka">134</td><td class="angka">55.8%</td><td><div class="bar" style="width:55.8%"></div></td></tr><tr><td>201</td><td class="angka">3</td><td class="angka">1.2%</td><td><div class="bar" style="width:1.2%"></div></td></tr><tr><td>302</td><td class="angka">26</td><td class="angka">10.8%</td><td><div class="bar" style="width:10.8%"></div></td></tr><tr><td>304</td><td class="angka">29</td><td class="angka">12.1%</td><td><div class="bar" style="width:12.1%"></div></td></tr><tr><td>400</td><td class="angka">3</td><td class="angka">1.2%</td><td><div class="bar galat" style="width:1.2%"></div></td></tr><tr><td>401</td><td class="angka">14</td><td class="angka">5.8%</td><td><div class="bar galat" style="width:5.8%"></div></td></tr><tr><td>403</td><td class="angka">2</td><td class="angka">0.8%</td><td><div class="bar galat" style="width:0.8%"></div></td></tr><tr><td>404</td><td class="angka">6</td><td class="angka">2.5%</td><td><div class="bar galat" style="width:2.5%"></div></td></tr><tr><td>500</td><td class="angka">23</td><td class="angka">9.6%</td><td><div class="bar galat" style="width:9.6%"></div></td></tr></tbody>
+  </table>
+</div>
+
+<div class="panel">
+  <h2>Top 5 endpoint</h2>
+  <table>
+    <thead><tr><th>Endpoint</th><th class="angka">Permintaan</th><th>Porsi</th></tr></thead>
+    <tbody><tr><td>/api/produk</td><td class="angka">49</td><td><div class="bar" style="width:100.0%"></div></td></tr><tr><td>/produk/detail</td><td class="angka">36</td><td><div class="bar" style="width:73.5%"></div></td></tr><tr><td>/</td><td class="angka">36</td><td><div class="bar" style="width:73.5%"></div></td></tr><tr><td>/checkout</td><td class="angka">24</td><td><div class="bar" style="width:49.0%"></div></td></tr><tr><td>/gambar/banner.png</td><td class="angka">21</td><td><div class="bar" style="width:42.9%"></div></td></tr></tbody>
+  </table>
+</div>
+
+<div class="panel">
+  <h2>Aktivitas per jam</h2>
+  <div class="chart"><div class="jam" title="00:00 - 10 permintaan"><div class="balok" style="height:100.0%"></div><div class="tick">00</div></div><div class="jam" title="01:00 - 10 permintaan"><div class="balok" style="height:100.0%"></div><div class="tick">01</div></div><div class="jam" title="02:00 - 10 permintaan"><div class="balok" style="height:100.0%"></div><div class="tick">02</div></div><div class="jam" title="03:00 - 10 permintaan"><div class="balok" style="height:100.0%"></div><div class="tick">03</div></div><div class="jam" title="04:00 - 10 permintaan"><div class="balok" style="height:100.0%"></div><div class="tick">04</div></div><div class="jam" title="05:00 - 10 permintaan"><div class="balok" style="height:100.0%"></div><div class="tick">05</div></div><div class="jam" title="06:00 - 10 permintaan"><div class="balok" style="height:100.0%"></div><div class="tick">06</div></div><div class="jam" title="07:00 - 10 permintaan"><div class="balok" style="height:100.0%"></div><div class="tick">07</div></div><div class="jam" title="08:00 - 10 permintaan"><div class="balok" style="height:100.0%"></div><div class="tick">08</div></div><div class="jam" title="09:00 - 10 permintaan"><div class="balok" style="height:100.0%"></div><div class="tick">09</div></div><div class="jam" title="10:00 - 10 permintaan"><div class="balok" style="height:100.0%"></div><div class="tick">10</div></div><div class="jam" title="11:00 - 10 permintaan"><div class="balok" style="height:100.0%"></div><div class="tick">11</div></div><div class="jam" title="12:00 - 10 permintaan"><div class="balok" style="height:100.0%"></div><div class="tick">12</div></div><div class="jam" title="13:00 - 10 permintaan"><div class="balok" style="height:100.0%"></div><div class="tick">13</div></div><div class="jam" title="14:00 - 10 permintaan"><div class="balok" style="height:100.0%"></div><div class="tick">14</div></div><div class="jam" title="15:00 - 10 permintaan"><div class="balok" style="height:100.0%"></div><div class="tick">15</div></div><div class="jam" title="16:00 - 10 permintaan"><div class="balok" style="height:100.0%"></div><div class="tick">16</div></div><div class="jam" title="17:00 - 10 permintaan"><div class="balok" style="height:100.0%"></div><div class="tick">17</div></div><div class="jam" title="18:00 - 10 permintaan"><div class="balok" style="height:100.0%"></div><div class="tick">18</div></div><div class="jam" title="19:00 - 10 permintaan"><div class="balok" style="height:100.0%"></div><div class="tick">19</div></div><div class="jam" title="20:00 - 10 permintaan"><div class="balok" style="height:100.0%"></div><div class="tick">20</div></div><div class="jam" title="21:00 - 10 permintaan"><div class="balok" style="height:100.0%"></div><div class="tick">21</div></div><div class="jam" title="22:00 - 10 permintaan"><div class="balok" style="height:100.0%"></div><div class="tick">22</div></div><div class="jam" title="23:00 - 10 permintaan"><div class="balok" style="height:100.0%"></div><div class="tick">23</div></div></div>
+</div>
+
+<footer>Dibuat dengan http.server dari standard library Python.</footer>
+</body>
+</html>

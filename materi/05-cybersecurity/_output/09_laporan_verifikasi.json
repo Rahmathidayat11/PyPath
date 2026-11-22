@@ -1,0 +1,30 @@
+{
+  "manifest": "09_manifest.json",
+  "folder_diperiksa": "09_demo",
+  "verifikasi_awal": {
+    "status": "BERSIH",
+    "utuh": 3,
+    "diubah": 0,
+    "dihapus": 0,
+    "ditambah": 0
+  },
+  "verifikasi_akhir": {
+    "utuh": [
+      "konfigurasi.ini"
+    ],
+    "diubah": [
+      {
+        "file": "catatan.txt",
+        "sha256_lama": "49a0a10a844f4b8d9266bc3f0623a9729b29bcb4dc8c1726e4d069d2b5de973d",
+        "sha256_baru": "bf9a843398c09bb3834837e4b0ec3eef632c99bd220508102f7ecee85abb7416"
+      }
+    ],
+    "dihapus": [
+      "data_pengguna.csv"
+    ],
+    "ditambah": [
+      "backdoor.sh"
+    ],
+    "status": "BERMASALAH"
+  }
+}

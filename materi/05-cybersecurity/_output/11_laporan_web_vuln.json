@@ -1,0 +1,16 @@
+{
+  "jumlah_user": 3,
+  "skenario_normal": 2,
+  "skenario_injeksi": 4,
+  "skenario_xss": 3,
+  "temuan": [
+    "login_rentan: bypass autentikasi lewat ' OR '1'='1' --",
+    "login_rentan: login sebagai admin lewat admin' --",
+    "login_rentan: data palsu dapat disuntik lewat UNION",
+    "render_rentan: script dari komentar dieksekusi browser"
+  ],
+  "perbaikan": [
+    "parameterized query (?) pada login_aman",
+    "html.escape() pada render_aman"
+  ]
+}

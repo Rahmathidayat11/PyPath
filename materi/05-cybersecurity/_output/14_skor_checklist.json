@@ -1,0 +1,53 @@
+{
+  "skor": 12,
+  "maksimal": 20,
+  "persen": 60.0,
+  "predikat": "CUKUP",
+  "checklist": [
+    {
+      "item": "Validasi input di sisi server",
+      "bobot": 3,
+      "lulus": true
+    },
+    {
+      "item": "Secret tidak di-hardcode",
+      "bobot": 3,
+      "lulus": false
+    },
+    {
+      "item": "Least privilege pada akses data",
+      "bobot": 2,
+      "lulus": true
+    },
+    {
+      "item": "Log tidak memuat password/token",
+      "bobot": 2,
+      "lulus": true
+    },
+    {
+      "item": "Error tidak membocorkan stack trace",
+      "bobot": 2,
+      "lulus": true
+    },
+    {
+      "item": "Dependency dipin (==)",
+      "bobot": 2,
+      "lulus": false
+    },
+    {
+      "item": "HTTPS/TLS dipaksa",
+      "bobot": 3,
+      "lulus": false
+    },
+    {
+      "item": "Password di-hash kuat + MFA",
+      "bobot": 3,
+      "lulus": true
+    }
+  ],
+  "belum_lulus": [
+    "Secret tidak di-hardcode",
+    "Dependency dipin (==)",
+    "HTTPS/TLS dipaksa"
+  ]
+}

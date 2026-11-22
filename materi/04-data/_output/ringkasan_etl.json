@@ -1,0 +1,75 @@
+{
+  "sumber_mentah": "_output\\mentah\\transaksi_mentah.csv",
+  "hasil_bersih": "_output\\bersih\\transaksi_bersih.csv",
+  "metrik_sebelum": {
+    "total_baris": 37,
+    "duplikat": 3,
+    "tanggal_tidak_valid": 2,
+    "qty_tidak_valid": 3,
+    "harga_tidak_valid": 2,
+    "produk_kosong": 1,
+    "pelanggan_kosong": 1,
+    "kota_kosong": 0,
+    "kota_unik": 8
+  },
+  "metrik_sesudah": {
+    "total_baris": 26,
+    "duplikat": 0,
+    "tanggal_tidak_valid": 0,
+    "qty_tidak_valid": 0,
+    "harga_tidak_valid": 0,
+    "produk_kosong": 0,
+    "pelanggan_kosong": 0,
+    "kota_kosong": 0,
+    "kota_unik": 5
+  },
+  "duplikat_dibuang": 3,
+  "baris_ditolak": [
+    {
+      "id": "TRX-008",
+      "alasan": "qty tidak valid"
+    },
+    {
+      "id": "TRX-014",
+      "alasan": "qty tidak valid"
+    },
+    {
+      "id": "TRX-015",
+      "alasan": "tanggal tidak valid"
+    },
+    {
+      "id": "TRX-018",
+      "alasan": "tanggal tidak valid"
+    },
+    {
+      "id": "TRX-020",
+      "alasan": "harga tidak valid"
+    },
+    {
+      "id": "TRX-023",
+      "alasan": "qty tidak valid"
+    },
+    {
+      "id": "TRX-025",
+      "alasan": "harga tidak valid"
+    },
+    {
+      "id": "TRX-027",
+      "alasan": "produk kosong"
+    }
+  ],
+  "alasan_penolakan": {
+    "qty tidak valid": 3,
+    "tanggal tidak valid": 2,
+    "harga tidak valid": 2,
+    "produk kosong": 1
+  },
+  "total_omzet": 370000000,
+  "omzet_per_kota": {
+    "Medan": 121900000,
+    "Bandung": 12050000,
+    "Yogyakarta": 147800000,
+    "Jakarta": 11050000,
+    "Surabaya": 77200000
+  }
+}

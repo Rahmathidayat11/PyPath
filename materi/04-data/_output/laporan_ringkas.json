@@ -1,0 +1,27 @@
+{
+  "sumber": "penjualan.csv",
+  "jumlah_baris": 36,
+  "total_item": 107,
+  "total_omzet": 158680000,
+  "produk_terlaris": {
+    "produk": "Webcam",
+    "transaksi": 12,
+    "item": 36,
+    "omzet": 17280000
+  },
+  "omzet_per_kota": {
+    "Jakarta": 28130000,
+    "Surabaya": 24130000,
+    "Bandung": 14900000,
+    "Medan": 31080000,
+    "Yogyakarta": 60440000
+  },
+  "omzet_per_produk": {
+    "Webcam": 17280000,
+    "Mouse": 3900000,
+    "Laptop": 102000000,
+    "Headset": 7800000,
+    "Keyboard": 3500000,
+    "Monitor": 24200000
+  }
+}

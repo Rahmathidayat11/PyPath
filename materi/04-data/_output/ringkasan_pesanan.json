@@ -1,0 +1,40 @@
+{
+  "jumlah_pesanan": 9,
+  "jumlah_baris_flatten": 13,
+  "jumlah_baris_bermasalah": 3,
+  "status_pesanan": {
+    "selesai": 7,
+    "dibatalkan": 1,
+    "diproses": 1
+  },
+  "omzet_selesai": 18680000,
+  "omzet_per_kota": {
+    "Bandung": 8800000,
+    "Jakarta": 4400000,
+    "Surabaya": 1480000,
+    "TIDAK DIKETAHUI": 1100000,
+    "Yogyakarta": 2900000
+  },
+  "omzet_per_produk": {
+    "Laptop": 8500000,
+    "Mouse": 750000,
+    "Monitor": 6600000,
+    "Keyboard": 1050000,
+    "Headset": 1300000,
+    "Webcam": 480000
+  },
+  "contoh_baris_bermasalah": [
+    {
+      "id": "ORD-005",
+      "catatan": "tanpa item"
+    },
+    {
+      "id": "ORD-006",
+      "catatan": "harga hilang"
+    },
+    {
+      "id": "ORD-008",
+      "catatan": "key items hilang; tanpa item"
+    }
+  ]
+}

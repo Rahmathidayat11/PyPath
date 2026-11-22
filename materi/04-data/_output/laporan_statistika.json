@@ -1,0 +1,20 @@
+{
+  "jumlah_observasi": 32,
+  "mean": 1575,
+  "median": 1375.0,
+  "modus": 1300,
+  "stdev_sampel": 779.6814899729578,
+  "varians_sampel": 607903.2258064516,
+  "min": 1200,
+  "max": 4800,
+  "q1": 1300.0,
+  "q3": 1500.0,
+  "iqr": 200.0,
+  "batas_bawah": 1000.0,
+  "batas_atas": 1800.0,
+  "outlier": [
+    4200,
+    4800
+  ],
+  "korelasi_iklan_penjualan": 0.7155705037384077
+}

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Belajar Python dasar dengan cara bermain: XP, nyawa, dan progres tersimpan di browser.">
+  <title>PyPath — Belajar Python Dasar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ================= LAYAR PETA ================= -->
+  <section id="screen-home" class="screen active">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">🐍</span>
+        <span class="brand-name">PyPath</span>
+      </div>
+      <div class="stats">
+        <div class="stat" title="Pelajaran selesai">
+          <span class="stat-icon">🏆</span>
+          <span id="stat-lessons">0/16</span>
+        </div>
+        <div class="stat" title="Total XP">
+          <span class="stat-icon">⚡</span>
+          <span id="stat-xp">0</span>
+          <span class="stat-unit">XP</span>
+        </div>
+        <button id="btn-reset" class="icon-btn" title="Reset progres" aria-label="Reset progres">↺</button>
+      </div>
+    </header>
+
+    <div class="home-wrap">
+      <div class="hero">
+        <div class="hero-text">
+          <h1>Belajar Python</h1>
+          <p>Kuasai dasar Python lewat 16 pelajaran singkat. Tiap pelajaran diawali penjelasan singkat, lalu latihan soal. Kumpulkan XP, jaga nyawa tetap utuh.</p>
+        </div>
+        <div class="hero-mascot" aria-hidden="true">🐍</div>
+      </div>
+
+      <div id="path" class="path"></div>
+
+      <p class="home-note">Progres dan XP tersimpan otomatis di browser ini. Materi mengacu pada folder <code>materi/01-dasar</code>.</p>
+    </div>
+  </section>
+
+  <!-- ================= LAYAR MATERI (BELAJAR DULU) ================= -->
+  <section id="screen-guide" class="screen">
+    <header class="lesson-top">
+      <button id="btn-guide-quit" class="icon-btn" title="Keluar" aria-label="Keluar dari materi">✕</button>
+      <div class="progress-track" aria-hidden="true">
+        <div id="guide-progress" class="progress-fill"></div>
+      </div>
+      <span id="guide-count" class="guide-count">1/4</span>
+    </header>
+
+    <main class="guide-area">
+      <div class="guide-card">
+        <p id="guide-kicker" class="guide-kicker"></p>
+        <h2 id="guide-title" class="guide-title"></h2>
+        <p id="guide-text" class="guide-text"></p>
+        <pre id="guide-code" class="guide-code hidden"></pre>
+      </div>
+    </main>
+
+    <footer class="lesson-footer guide-footer">
+      <div class="lesson-actions">
+        <button id="btn-guide-next" class="btn btn-primary">Lanjut</button>
+        <button id="btn-guide-skip" class="btn btn-ghost">Lewati materi, langsung latihan</button>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ================= LAYAR PELAJARAN ================= -->
+  <section id="screen-lesson" class="screen">
+    <header class="lesson-top">
+      <button id="btn-quit" class="icon-btn" title="Keluar" aria-label="Keluar dari pelajaran">✕</button>
+      <div class="progress-track" aria-hidden="true">
+        <div id="lesson-progress" class="progress-fill"></div>
+      </div>
+      <div id="lesson-hearts" class="hearts" aria-label="Nyawa"></div>
+    </header>
+
+    <main class="question-area">
+      <div class="question">
+        <p id="q-kicker" class="q-kicker"></p>
+        <h2 id="q-prompt" class="q-prompt"></h2>
+        <pre id="q-code" class="q-code hidden"></pre>
+        <div id="q-body" class="q-body"></div>
+      </div>
+    </main>
+
+    <footer class="lesson-footer">
+      <div id="feedback" class="feedback hidden" aria-live="polite">
+        <div id="fb-icon" class="feedback-icon">✓</div>
+        <div class="feedback-copy">
+          <strong id="fb-title"></strong>
+          <p id="fb-explain"></p>
+        </div>
+      </div>
+      <div class="lesson-actions">
+        <button id="btn-check" class="btn btn-primary" disabled>Cek</button>
+        <button id="btn-next" class="btn btn-primary hidden">Lanjut</button>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ================= LAYAR SELESAI ================= -->
+  <section id="screen-done" class="screen">
+    <div class="done-card">
+      <div class="done-emoji" aria-hidden="true">🏆</div>
+      <h2 id="done-title">Pelajaran selesai!</h2>
+      <p id="done-sub" class="done-sub"></p>
+      <div class="done-stats">
+        <div class="done-stat">
+          <span>⚡</span>
+          <strong id="done-xp">+0 XP</strong>
+          <small>XP didapat</small>
+        </div>
+        <div class="done-stat">
+          <span>🎯</span>
+          <strong id="done-acc">0%</strong>
+          <small>Akurasi</small>
+        </div>
+        <div class="done-stat">
+          <span>♥</span>
+          <strong id="done-hearts">3</strong>
+          <small>Nyawa sisa</small>
+        </div>
+      </div>
+      <button id="btn-done-continue" class="btn btn-primary">Lanjut</button>
+    </div>
+  </section>
+
+  <!-- ================= MODAL NYAWA HABIS ================= -->
+  <div id="modal-fail" class="modal hidden">
+    <div class="modal-card">
+      <div class="done-emoji" aria-hidden="true">💔</div>
+      <h2>Nyawa habis</h2>
+      <p>Jangan menyerah. Baca ulang penjelasan tiap soal, lalu coba lagi dari awal pelajaran.</p>
+      <button id="btn-retry" class="btn btn-primary">Coba lagi</button>
+      <button id="btn-fail-home" class="btn btn-ghost">Kembali ke peta</button>
+    </div>
+  </div>
+
+  <!-- ================= MODAL KONFIRMASI ================= -->
+  <div id="modal-quit" class="modal hidden">
+    <div class="modal-card">
+      <div class="done-emoji" aria-hidden="true">🤔</div>
+      <h2 id="confirm-title">Keluar dari pelajaran?</h2>
+      <p id="confirm-text">Progres pelajaran ini tidak disimpan. Kamu bisa memulainya lagi kapan saja dari peta.</p>
+      <button id="btn-quit-yes" class="btn btn-primary">Ya, keluar</button>
+      <button id="btn-quit-no" class="btn btn-ghost">Lanjut belajar</button>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="data-extra.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "format": "manifest-integritas-v1",
+  "algoritma": "sha256",
+  "folder": "09_demo",
+  "jumlah_file": 3,
+  "file": {
+    "catatan.txt": {
+      "sha256": "49a0a10a844f4b8d9266bc3f0623a9729b29bcb4dc8c1726e4d069d2b5de973d",
+      "ukuran": 105
+    },
+    "data_pengguna.csv": {
+      "sha256": "549c62189e15c47d611a6f8677f4499063b6d1d7f55cecc9d6a9227910a5de6b",
+      "ukuran": 61
+    },
+    "konfigurasi.ini": {
+      "sha256": "44b9817e1aabfc6c47452c9d59099676bcda41daf82303dc87f39a54dfb35a8d",
+      "ukuran": 56
+    }
+  }
+}

@@ -1,0 +1,17 @@
+# Dependensi Modul 05 - Cyber Security
+#
+# Semua skrip pada modul ini berjalan hanya dengan standard library Python.
+# File ini hanya berisi satu paket OPSIONAL:
+#
+#   cryptography -> dipakai 02_enkripsi_simetris.py untuk demo Fernet
+#                   (AES-128-CBC + HMAC-SHA256 serta penanganan InvalidToken).
+#                   Tanpa paket ini, file 02 tetap selesai dengan sukses
+#                   memakai demo XOR dari standard library dan hanya
+#                   menampilkan instruksi pemasangan.
+#
+# Pemasangan (opsional):
+#   pip install -r requirements.txt
+#
+# Jika tidak ingin memasang apa pun, cukup lewati file ini.
+
+cryptography>=41.0.0
