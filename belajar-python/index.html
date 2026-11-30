@@ -2,11 +2,12 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#58cc02">
   <meta name="description" content="Belajar Python dasar dengan cara bermain: XP, nyawa, dan progres tersimpan di browser.">
   <title>PyPath — Belajar Python Dasar</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <!-- ================= LAYAR PETA ================= -->
@@ -17,9 +18,13 @@
         <span class="brand-name">PyPath</span>
       </div>
       <div class="stats">
-        <div class="stat" title="Pelajaran selesai">
-          <span class="stat-icon">🏆</span>
-          <span id="stat-lessons">0/16</span>
+        <div class="stat stat-streak" title="Rentetan hari belajar">
+          <span class="stat-icon">🔥</span>
+          <span id="stat-streak">0</span>
+        </div>
+        <div class="stat" title="Level dan XP">
+          <span class="stat-icon">🏅</span>
+          <span id="stat-level">Lv 1</span>
         </div>
         <div class="stat" title="Total XP">
           <span class="stat-icon">⚡</span>
@@ -34,18 +39,54 @@
       <div class="hero">
         <div class="hero-text">
           <h1>Belajar Python</h1>
-          <p>Kuasai dasar Python lewat 16 pelajaran singkat. Tiap pelajaran diawali penjelasan singkat, lalu latihan soal. Kumpulkan XP, jaga nyawa tetap utuh.</p>
+          <p>Materi singkat, latihan berulang, dan pengulangan berjarak.</p>
         </div>
         <div class="hero-mascot" aria-hidden="true">🐍</div>
       </div>
 
+      <section class="study-panel">
+        <div class="study-head">
+          <div>
+            <span class="study-kicker">Rencana hari ini</span>
+            <h2 id="study-title">Ayo mulai harimu</h2>
+          </div>
+          <div class="study-level" id="study-level">Lv 1</div>
+        </div>
+
+        <div class="goal-row">
+          <span class="goal-label">Target XP harian</span>
+          <span class="goal-value" id="goal-value">0 / 50 XP</span>
+        </div>
+        <div class="goal-track"><div id="goal-fill" class="goal-fill"></div></div>
+
+        <div class="study-stats">
+          <div class="study-stat">
+            <strong id="study-lessons">0</strong>
+            <small>pelajaran selesai</small>
+          </div>
+          <div class="study-stat">
+            <strong id="study-review">0</strong>
+            <small>soal siap ulang</small>
+          </div>
+          <div class="study-stat">
+            <strong id="study-streak">0</strong>
+            <small>hari beruntun</small>
+          </div>
+        </div>
+
+        <button id="btn-review" class="btn btn-review" disabled>
+          <span>🔁 Latihan Ulang</span>
+          <small id="btn-review-hint">selesaikan 1 pelajaran dulu</small>
+        </button>
+      </section>
+
       <div id="path" class="path"></div>
 
-      <p class="home-note">Progres dan XP tersimpan otomatis di browser ini. Materi mengacu pada folder <code>materi/01-dasar</code>.</p>
+      <p class="home-note">Progres tersimpan otomatis di browser.</p>
     </div>
   </section>
 
-  <!-- ================= LAYAR MATERI (BELAJAR DULU) ================= -->
+  <!-- ================= LAYAR MATERI ================= -->
   <section id="screen-guide" class="screen">
     <header class="lesson-top">
       <button id="btn-guide-quit" class="icon-btn" title="Keluar" aria-label="Keluar dari materi">✕</button>
@@ -58,6 +99,7 @@
     <main class="guide-area">
       <div class="guide-card">
         <p id="guide-kicker" class="guide-kicker"></p>
+        <span id="guide-phase" class="guide-phase hidden"></span>
         <h2 id="guide-title" class="guide-title"></h2>
         <p id="guide-text" class="guide-text"></p>
         <pre id="guide-code" class="guide-code hidden"></pre>
@@ -67,7 +109,7 @@
     <footer class="lesson-footer guide-footer">
       <div class="lesson-actions">
         <button id="btn-guide-next" class="btn btn-primary">Lanjut</button>
-        <button id="btn-guide-skip" class="btn btn-ghost">Lewati materi, langsung latihan</button>
+        <button id="btn-guide-skip" class="btn btn-ghost">Lewati materi</button>
       </div>
     </footer>
   </section>
@@ -129,6 +171,7 @@
           <small>Nyawa sisa</small>
         </div>
       </div>
+      <p id="done-level" class="done-level">Lv 1</p>
       <button id="btn-done-continue" class="btn btn-primary">Lanjut</button>
     </div>
   </section>
@@ -138,7 +181,7 @@
     <div class="modal-card">
       <div class="done-emoji" aria-hidden="true">💔</div>
       <h2>Nyawa habis</h2>
-      <p>Jangan menyerah. Baca ulang penjelasan tiap soal, lalu coba lagi dari awal pelajaran.</p>
+      <p>Baca ulang penjelasan, lalu coba lagi.</p>
       <button id="btn-retry" class="btn btn-primary">Coba lagi</button>
       <button id="btn-fail-home" class="btn btn-ghost">Kembali ke peta</button>
     </div>
@@ -149,14 +192,21 @@
     <div class="modal-card">
       <div class="done-emoji" aria-hidden="true">🤔</div>
       <h2 id="confirm-title">Keluar dari pelajaran?</h2>
-      <p id="confirm-text">Progres pelajaran ini tidak disimpan. Kamu bisa memulainya lagi kapan saja dari peta.</p>
+      <p id="confirm-text">Progres pelajaran ini tidak disimpan.</p>
       <button id="btn-quit-yes" class="btn btn-primary">Ya, keluar</button>
       <button id="btn-quit-no" class="btn btn-ghost">Lanjut belajar</button>
     </div>
   </div>
 
-  <script src="data.js"></script>
-  <script src="data-extra.js"></script>
-  <script src="app.js"></script>
+  <script src="data/data.js"></script>
+  <script src="data/data-extra.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/lesson.js"></script>
+  <script src="js/check.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>

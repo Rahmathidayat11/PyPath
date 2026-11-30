@@ -1,7 +1,7 @@
 /* ============================================================
    UNIT LANJUTAN — melengkapi modul dasar:
    File & Exception, OOP, Modul & Paket, Fitur Lanjutan,
-   Standard Library, dan Mini Project.
+   Standard Library, Mini Project, dan NumPy & Pandas.
    Setiap pelajaran berisi soal dengan kelima tipe:
    choice, input, order, truefalse, match.
    ============================================================ */
@@ -1363,13 +1363,260 @@ const UNITS_EXT = [
         ]
       }
     ]
+  },
+  {
+    id: "unit15",
+    icon: "🐼",
+    title: "NumPy & Pandas",
+    subtitle: "Array dan tabel untuk mengolah data",
+    color: "#4f46e5",
+    dark: "#4338ca",
+    soft: "#e0e7ff",
+    lessons: [
+      {
+        id: "u15l1",
+        title: "Array NumPy",
+        icon: "🔢",
+        questions: [
+          {
+            type: "choice",
+            prompt: "Library Python untuk komputasi array dan angka adalah...",
+            options: ["NumPy", "Pandas", "Matplotlib", "Requests"],
+            answer: 0,
+            explain: "NumPy menyediakan array cepat dan fungsi matematika."
+          },
+          {
+            type: "choice",
+            prompt: "Cara umum mengimpor NumPy adalah...",
+            options: ["import numpy as np", "import np", "from numpy import numpy", "include numpy"],
+            answer: 0,
+            explain: "np adalah alias umum agar penulisan singkat."
+          },
+          {
+            type: "input",
+            prompt: "Fungsi untuk membuat array dari list: np.____([1, 2, 3])",
+            placeholder: "nama fungsi",
+            answers: ["array", "array()"],
+            explain: "np.array mengubah list menjadi array NumPy."
+          },
+          {
+            type: "truefalse",
+            prompt: "Pada array NumPy, a * 2 mengalikan setiap elemen.",
+            answer: true,
+            explain: "Operasi berlaku ke semua elemen sekaligus."
+          },
+          {
+            type: "choice",
+            prompt: "Hasil np.array([1, 2, 3]) + np.array([10, 10, 10]) adalah...",
+            options: ["[11, 12, 13]", "[10, 20, 30]", "[1, 2, 3, 10, 10, 10]", "Error"],
+            answer: 0,
+            explain: "Penjumlahan array bekerja per elemen."
+          },
+          {
+            type: "input",
+            prompt: "Atribut untuk melihat ukuran (baris, kolom) array adalah...",
+            placeholder: "nama atribut",
+            answers: ["shape"],
+            explain: "a.shape mengembalikan tuple dimensi."
+          },
+          {
+            type: "match",
+            prompt: "Jodohkan fungsi dengan hasilnya",
+            pairs: [
+              { left: "np.array", right: "Membuat array" },
+              { left: "np.zeros", right: "Array berisi nol" },
+              { left: "np.arange", right: "Deret angka" },
+              { left: "a.shape", right: "Dimensi array" }
+            ],
+            explain: "Tiap fungsi punya peran berbeda dalam membentuk array."
+          }
+        ]
+      },
+      {
+        id: "u15l2",
+        title: "Indexing & agregasi",
+        icon: "🎯",
+        questions: [
+          {
+            type: "choice",
+            prompt: "a = np.array([5, 6, 7]). Nilai a[0] adalah...",
+            options: ["5", "6", "1", "[5]"],
+            answer: 0,
+            explain: "Indeks 0 menunjuk elemen pertama."
+          },
+          {
+            type: "input",
+            prompt: "Untuk mengambil elemen terakhir array a, tulis a[____]",
+            placeholder: "angka",
+            answers: ["-1"],
+            explain: "Indeks -1 berarti elemen terakhir."
+          },
+          {
+            type: "truefalse",
+            prompt: "a[1:3] mengambil dua elemen, yaitu indeks 1 dan 2.",
+            answer: true,
+            explain: "Batas akhir tidak ikut diambil."
+          },
+          {
+            type: "choice",
+            prompt: "a = np.array([1, 2, 3, 4]). Hasil a[a > 2] adalah...",
+            options: ["[3, 4]", "[1, 2]", "[2, 3, 4]", "True"],
+            answer: 0,
+            explain: "Perbandingan menghasilkan mask yang menyaring elemen."
+          },
+          {
+            type: "input",
+            prompt: "Fungsi rata-rata array a adalah np.____(a)",
+            placeholder: "nama fungsi",
+            answers: ["mean", "mean()"],
+            explain: "np.mean menjumlahkan lalu membagi jumlah elemen."
+          },
+          {
+            type: "choice",
+            prompt: "Pada array 2 dimensi, sum dengan axis=0 menjumlahkan...",
+            options: ["tiap kolom", "tiap baris", "semua elemen", "elemen pertama"],
+            answer: 0,
+            explain: "axis=0 bergerak ke bawah, jadi hasilnya per kolom."
+          },
+          {
+            type: "match",
+            prompt: "Jodohkan fungsi dengan hasilnya",
+            pairs: [
+              { left: "np.sum", right: "Total nilai" },
+              { left: "np.mean", right: "Rata-rata" },
+              { left: "np.max", right: "Nilai terbesar" },
+              { left: "a[1:4]", right: "Potongan elemen" }
+            ],
+            explain: "Agregasi merangkum banyak nilai menjadi satu angka."
+          }
+        ]
+      },
+      {
+        id: "u15l3",
+        title: "DataFrame dasar",
+        icon: "📊",
+        questions: [
+          {
+            type: "choice",
+            prompt: "Library Python untuk data tabel adalah...",
+            options: ["Pandas", "NumPy", "json", "csv"],
+            answer: 0,
+            explain: "Pandas menyediakan Series dan DataFrame."
+          },
+          {
+            type: "choice",
+            prompt: "Alias umum untuk Pandas adalah...",
+            options: ["import pandas as pd", "import pandas as p", "import pd", "from pandas import pandas"],
+            answer: 0,
+            explain: "pd adalah alias umum di banyak contoh kode."
+          },
+          {
+            type: "input",
+            prompt: 'Fungsi membaca file CSV: pd.____("data.csv")',
+            placeholder: "nama fungsi",
+            answers: ["read_csv", "read_csv()"],
+            explain: "read_csv membaca tabel dari file CSV."
+          },
+          {
+            type: "truefalse",
+            prompt: 'df["nama"] mengambil satu kolom dari DataFrame.',
+            answer: true,
+            explain: "Kolom diakses seperti kunci dict."
+          },
+          {
+            type: "choice",
+            prompt: "df.head() menampilkan...",
+            options: ["5 baris pertama", "5 baris terakhir", "nama kolom", "ukuran tabel"],
+            answer: 0,
+            explain: "head() untuk mengintip awal data."
+          },
+          {
+            type: "input",
+            prompt: "Atribut jumlah baris dan kolom DataFrame adalah df.____",
+            placeholder: "nama atribut",
+            answers: ["shape"],
+            explain: "df.shape memberi tuple (baris, kolom)."
+          },
+          {
+            type: "match",
+            prompt: "Jodohkan istilah dengan artinya",
+            pairs: [
+              { left: "DataFrame", right: "Tabel 2 dimensi" },
+              { left: "Series", right: "Satu kolom data" },
+              { left: "read_csv", right: "Membaca file CSV" },
+              { left: "head()", right: "Melihat awal data" }
+            ],
+            explain: "Struktur dan fungsi inti Pandas saling melengkapi."
+          }
+        ]
+      },
+      {
+        id: "u15l4",
+        title: "Analisis data",
+        icon: "📈",
+        questions: [
+          {
+            type: "choice",
+            prompt: 'df[df["nilai"] > 80] menghasilkan...',
+            options: ["baris dengan nilai di atas 80", "kolom nilai saja", "rata-rata nilai", "semua baris"],
+            answer: 0,
+            explain: "Kondisi di dalam kurung menyaring baris."
+          },
+          {
+            type: "input",
+            prompt: 'Method rata-rata kolom nilai: df["nilai"].____()',
+            placeholder: "nama method",
+            answers: ["mean", "mean()"],
+            explain: "mean menghitung rata-rata kolom."
+          },
+          {
+            type: "truefalse",
+            prompt: 'df.groupby("kelas")["nilai"].mean() menghitung rata-rata per kelas.',
+            answer: true,
+            explain: "groupby memecah data per kelompok sebelum dihitung."
+          },
+          {
+            type: "choice",
+            prompt: "Mengurutkan data dari nilai terbesar memakai...",
+            options: ['df.sort_values("nilai", ascending=False)', 'df.sort("nilai")', 'df.order("nilai")', 'df.max("nilai")'],
+            answer: 0,
+            explain: "ascending=False membalik urutan menjadi menurun."
+          },
+          {
+            type: "match",
+            prompt: "Jodohkan method dengan fungsinya",
+            pairs: [
+              { left: "groupby", right: "Mengelompokkan data" },
+              { left: "mean", right: "Rata-rata" },
+              { left: "sort_values", right: "Mengurutkan baris" },
+              { left: "to_csv", right: "Menyimpan ke CSV" }
+            ],
+            explain: "Method ini adalah alat harian analisis data."
+          },
+          {
+            type: "order",
+            prompt: "Susun alur analisis data",
+            tokens: ['import pandas as pd', 'df = pd.read_csv("nilai.csv")', 'lulus = df[df["nilai"] >= 75]', "print(lulus)"],
+            answer: ['import pandas as pd', 'df = pd.read_csv("nilai.csv")', 'lulus = df[df["nilai"] >= 75]', "print(lulus)"],
+            explain: "Baca data, saring, lalu tampilkan."
+          },
+          {
+            type: "choice",
+            prompt: "df.describe() menampilkan...",
+            options: ["ringkasan statistik", "nama file", "kode program", "grafik"],
+            answer: 0,
+            explain: "describe memberi hitungan seperti rata-rata dan kuartil."
+          }
+        ]
+      }
+    ]
   }
 ];
 
 UNITS.push.apply(UNITS, UNITS_EXT);
 
 /* ============================================================
-   GUIDES_EXT — materi pengantar untuk 24 pelajaran lanjutan
+   GUIDES_EXT — materi pengantar untuk 28 pelajaran lanjutan
    (4 kartu per pelajaran, sesuai pola EXTRA_GUIDES)
    ============================================================ */
 
@@ -1517,6 +1764,30 @@ const GUIDES_EXT = {
     { title: "assert untuk uji cepat", text: "assert tambah(2, 3) == 5 akan error bila hasil salah, sehingga bug cepat terlihat." },
     { title: "unittest untuk uji formal", text: "Modul unittest menyediakan kelas TestCase dan berbagai method assert untuk pengujian terstruktur." },
     { title: "Selangkah lebih jauh", text: "Setelah dasar dikuasai, lanjutkan ke materi menengah: type hint, decorator, generator, async, dan testing lebih serius." }
+  ],
+  u15l1: [
+    { title: "Kenapa NumPy", text: "List biasa lambat untuk hitungan besar. NumPy menyimpan angka rapat dan cepat." },
+    { title: "Membuat array", text: "np.array mengubah list menjadi array.", code: 'import numpy as np\na = np.array([1, 2, 3])' },
+    { title: "Operasi per elemen", text: "Aritmatika berlaku ke semua elemen tanpa loop manual." },
+    { title: "Atribut penting", text: "shape ukuran, dtype tipe data, ndim jumlah dimensi." }
+  ],
+  u15l2: [
+    { title: "Indeks seperti list", text: "Mulai dari 0; indeks -1 untuk elemen terakhir." },
+    { title: "Slicing", text: "a[1:4] mengambil indeks 1 sampai sebelum 4.", code: "print(a[1:4])" },
+    { title: "Mask boolean", text: "a[a > 2] menyaring elemen yang memenuhi syarat.", code: "a = np.array([1, 2, 3, 4])\nprint(a[a > 2])" },
+    { title: "Agregasi", text: "sum, mean, max, min merangkum data; axis memilih arah." }
+  ],
+  u15l3: [
+    { title: "Pandas = tabel pintar", text: "DataFrame seperti spreadsheet di dalam Python." },
+    { title: "Membuat DataFrame", text: "Dict kolom menjadi tabel.", code: 'import pandas as pd\ndf = pd.DataFrame({"nama": ["A", "B"], "nilai": [80, 90]})' },
+    { title: "Ambil kolom", text: 'df["nama"] memberi Series; df[["nama", "nilai"]] beberapa kolom.' },
+    { title: "Baca file", text: "pd.read_csv membaca CSV; df.head() melihat awal data." }
+  ],
+  u15l4: [
+    { title: "Saring baris", text: 'df[df["nilai"] > 80] menyaring baris sesuai kondisi.', code: 'lulus = df[df["nilai"] >= 75]' },
+    { title: "Kelompokkan", text: "groupby mengelompokkan, lalu agregasi seperti mean menghitung per kelompok.", code: 'df.groupby("kelas")["nilai"].mean()' },
+    { title: "Urutkan & simpan", text: "sort_values mengurutkan; to_csv menyimpan hasil ke file." },
+    { title: "Ringkas data", text: "describe memberi statistik cepat, head melihat awal tabel." }
   ]
 };
 
